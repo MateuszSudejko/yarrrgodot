@@ -1,0 +1,27 @@
+[gd_scene load_steps=7 format=3 uid="uid://dllv8jk84pfpn"]
+
+[ext_resource type="Script" uid="uid://cw1d0qh7x21mq" path="res://enemy.gd" id="1_4gyqm"]
+[ext_resource type="Texture2D" uid="uid://5n3r5lbdvsst" path="res://Animals/Crab.png" id="1_7k104"]
+[ext_resource type="Shader" uid="uid://b61rjkslw3q2r" path="res://Shaders/wobbly.gdshader" id="2_iifgy"]
+[ext_resource type="Texture2D" uid="uid://bjc3yv6ogndh2" path="res://Shaders/wobble_noise.tres" id="3_epg4t"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3yqyl"]
+shader = ExtResource("2_iifgy")
+shader_parameter/wobble_strength = 2.0
+shader_parameter/wobble_speed = 3.0
+shader_parameter/noise_texture = ExtResource("3_epg4t")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4gyqm"]
+radius = 7.0
+
+[node name="Enemy" type="CharacterBody2D"]
+collision_layer = 2
+script = ExtResource("1_4gyqm")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_3yqyl")
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_7k104")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_4gyqm")

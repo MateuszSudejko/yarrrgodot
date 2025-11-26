@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://bjkdhi6nm5bcw"]
+
+[ext_resource type="Script" uid="uid://cl6fir01dmgji" path="res://scripts3d/player_3d.gd" id="1_3swsy"]
+[ext_resource type="Texture2D" uid="uid://cb0gisx5e5mv5" path="res://Animals/Penguin.png" id="2_3swsy"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3swsy"]
+radius = 0.07
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_3swsy")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(0.495, 0, 0, 0, 0.495, 0, 0, 0, 0.495, 0, 0, 0)
+billboard = 2
+shaded = true
+texture = ExtResource("2_3swsy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_3swsy")

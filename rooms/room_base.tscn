@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://dc0pq7egf1yhe"]
+
+[ext_resource type="Script" uid="uid://ddu6p5tgd0035" path="res://rooms/room_base.gd" id="1_xe5ka"]
+[ext_resource type="Script" uid="uid://crtajswlifrfm" path="res://rooms/room_detector.gd" id="2_61bum"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jg44g"]
+size = Vector2(112, 112)
+
+[node name="Room" type="Node2D"]
+script = ExtResource("1_xe5ka")
+
+[node name="Floor" type="TileMapLayer" parent="."]
+
+[node name="Walls" type="TileMapLayer" parent="."]
+
+[node name="Decorations" type="TileMapLayer" parent="."]
+
+[node name="EnemySpawnPoints" type="Node2D" parent="."]
+
+[node name="RoomDetector" type="Area2D" parent="."]
+collision_layer = 8
+script = ExtResource("2_61bum")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomDetector"]
+position = Vector2(56, 56)
+shape = SubResource("RectangleShape2D_jg44g")

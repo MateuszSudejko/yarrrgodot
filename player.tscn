@@ -1,0 +1,42 @@
+[gd_scene load_steps=9 format=3 uid="uid://dqo38stam05gk"]
+
+[ext_resource type="Script" uid="uid://y78padq15aaf" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Shader" uid="uid://b61rjkslw3q2r" path="res://Shaders/wobbly.gdshader" id="2_hqtel"]
+[ext_resource type="Texture2D" uid="uid://djfk7ehny5vx7" path="res://Animals/clam.png" id="2_onrkg"]
+[ext_resource type="Texture2D" uid="uid://bjc3yv6ogndh2" path="res://Shaders/wobble_noise.tres" id="3_sweqy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2hs0m"]
+shader = ExtResource("2_hqtel")
+shader_parameter/wobble_strength = 2.0
+shader_parameter/wobble_speed = 3.0
+shader_parameter/noise_texture = ExtResource("3_sweqy")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i3pqv"]
+radius = 7.0
+
+[sub_resource type="Gradient" id="Gradient_1jxqw"]
+interpolation_mode = 2
+colors = PackedColorArray(0.9565218, 0.9565218, 0.9565218, 1, 0, 0, 0, 1)
+metadata/_snap_count = 20
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dw050"]
+gradient = SubResource("Gradient_1jxqw")
+fill = 1
+fill_from = Vector2(0.508547, 0.517094)
+fill_to = Vector2(0.72649574, 0.25213677)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_4flbx")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_2hs0m")
+scale = Vector2(0.055, 0.055)
+texture = ExtResource("2_onrkg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_i3pqv")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+energy = 1.5
+texture = SubResource("GradientTexture2D_dw050")

@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3 uid="uid://cjau4ph6tpw8a"]
+
+[ext_resource type="Script" uid="uid://gdrdowb2dssu" path="res://dungeon_generator.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://b5spupi1x0jiw" path="res://camera_controller.gd" id="2_0xm2m"]
+[ext_resource type="Shader" uid="uid://lbmn4ajp1306" path="res://Shaders/vignette.gdshader" id="3_h2yge"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1bvp3"]
+shader = ExtResource("3_h2yge")
+
+[node name="DungeonWorld" type="Node2D"]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="."]
+rotation = 0.09599311
+energy = 0.4
+blend_mode = 2
+
+[node name="DungeonGenerator" type="Node" parent="." node_paths=PackedStringArray("rooms_container", "entities_container")]
+script = ExtResource("1_ig7tw")
+rooms_container = NodePath("../RoomsContainer")
+entities_container = NodePath("../EntitiesContainer")
+
+[node name="RoomsContainer" type="Node2D" parent="."]
+
+[node name="EntitiesContainer" type="Node2D" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(5, 5)
+script = ExtResource("2_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="Camera2D"]
+material = SubResource("ShaderMaterial_1bvp3")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

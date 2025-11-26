@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bcrfi520lm4ur"]
+
+[node name="Room" type="Node2D"]
+
+[node name="Floor" type="TileMapLayer" parent="."]
+
+[node name="Walls" type="TileMapLayer" parent="."]
+
+[node name="Decorations" type="TileMapLayer" parent="."]
+
+[node name="EnemySpawnPoints" type="Node2D" parent="."]
+
+[node name="SpawnPoint1" type="Marker2D" parent="EnemySpawnPoints"]
+
+[node name="SpawnPoint2" type="Marker2D" parent="EnemySpawnPoints"]
