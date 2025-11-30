@@ -204,10 +204,12 @@ func spawn_player():
 		push_error("EntitiesContainer not assigned in DungeonGenerator3D!")
 		return
 	
-	var player_scene = preload("res://player_3d.tscn")
-	var player = player_scene.instantiate()
+	#var player_scene = preload("res://player_3d.tscn")
+	var player_scene = preload("res://Combat/PlayerCharacters/TestPlayer.tscn")
+	var player : Actor = player_scene.instantiate()
 	player.position = get_start_room_world_pos()
-	entities_container.add_child(player)
+	player.initialize(entities_container, Actor.Team.PLAYER, 1.0)
+	#entities_container.add_child(player)
 	
 	var camera = get_tree().get_first_node_in_group("game_camera")
 	if camera and camera.has_method("set_target"):

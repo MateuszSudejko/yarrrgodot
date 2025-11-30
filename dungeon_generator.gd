@@ -11,8 +11,8 @@ class_name DungeonGenerator
 ## Room template paths (load your room scenes)
 var room_templates: Array[PackedScene] = []
 var special_rooms: Dictionary = {
-	"start": preload("res://TileMaps/room_normal_02.tscn"),
-	"boss": preload("res://TileMaps/room_normal_04.tscn")
+	"start": preload("res://TileMaps/rooms2d/room_normal_02.tscn"),
+	"boss": preload("res://TileMaps/rooms2d/room_normal_04.tscn")
 }
 
 ## Generation data structures

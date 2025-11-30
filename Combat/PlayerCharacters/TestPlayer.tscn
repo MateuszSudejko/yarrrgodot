@@ -1,0 +1,34 @@
+[gd_scene load_steps=7 format=3 uid="uid://c5l7mg00rr50a"]
+
+[ext_resource type="Script" uid="uid://ccvyglcm6iq3o" path="res://Combat/PlayerCharacters/test_player.gd" id="1_tqukd"]
+[ext_resource type="Script" uid="uid://br866x074y6j7" path="res://Combat/Actor controllers/player_controller.gd" id="2_rpojw"]
+[ext_resource type="Texture2D" uid="uid://sjh573gsdymr" path="res://DevArt/Characters/john_test.png" id="2_tqukd"]
+[ext_resource type="Script" uid="uid://c1ealjcm7exg4" path="res://Combat/actor_data.gd" id="4_6arne"]
+
+[sub_resource type="Resource" id="Resource_6arne"]
+script = ExtResource("2_rpojw")
+metadata/_custom_type_script = "uid://br866x074y6j7"
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tqukd"]
+radius = 0.05078125
+height = 0.1659813
+
+[node name="TestPlayer" type="CharacterBody3D" node_paths=PackedStringArray("baseStats")]
+collision_mask = 137
+script = ExtResource("1_tqukd")
+actor_controller = SubResource("Resource_6arne")
+baseStats = NodePath("ActorData")
+
+[node name="Main Sprite" type="Sprite3D" parent="."]
+pixel_size = 0.0002
+billboard = 2
+texture_filter = 0
+texture = ExtResource("2_tqukd")
+
+[node name="Main Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0003213808, 0.0037784614, 1.463294e-05)
+shape = SubResource("CapsuleShape3D_tqukd")
+
+[node name="ActorData" type="Node" parent="."]
+script = ExtResource("4_6arne")
+metadata/_custom_type_script = "uid://c1ealjcm7exg4"

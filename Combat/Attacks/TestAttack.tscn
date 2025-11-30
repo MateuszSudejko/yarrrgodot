@@ -1,0 +1,43 @@
+[gd_scene load_steps=10 format=3 uid="uid://dvym4pqkg3g5x"]
+
+[ext_resource type="Script" uid="uid://34v0nbi5gc0l" path="res://Combat/Attacks/test_attack.gd" id="1_78e7a"]
+[ext_resource type="Script" uid="uid://cycsg1qytoemj" path="res://Combat/Actor controllers/test_bullet.gd" id="2_4keno"]
+[ext_resource type="Texture2D" uid="uid://cjjomsly6mtn8" path="res://DevArt/Attacks/jon_atack.png" id="2_dkgd3"]
+[ext_resource type="Script" uid="uid://c1ealjcm7exg4" path="res://Combat/actor_data.gd" id="4_btkoa"]
+[ext_resource type="Script" uid="uid://bsjdadjipyhlb" path="res://Combat/damage_type.gd" id="5_arftj"]
+
+[sub_resource type="Resource" id="Resource_40rr8"]
+script = ExtResource("2_4keno")
+metadata/_custom_type_script = "uid://cycsg1qytoemj"
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4keno"]
+radius = 0.18978836
+
+[sub_resource type="Resource" id="Resource_8gq3w"]
+script = ExtResource("5_arftj")
+metadata/_custom_type_script = "uid://bsjdadjipyhlb"
+
+[sub_resource type="Resource" id="Resource_i546f"]
+script = ExtResource("5_arftj")
+metadata/_custom_type_script = "uid://bsjdadjipyhlb"
+
+[node name="TestAttack" type="CharacterBody3D" node_paths=PackedStringArray("baseStats")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+collision_layer = 0
+script = ExtResource("1_78e7a")
+actor_controller = SubResource("Resource_40rr8")
+baseStats = NodePath("ActorData")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+pixel_size = 0.001
+billboard = 2
+texture = ExtResource("2_dkgd3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_4keno")
+
+[node name="ActorData" type="Node" parent="."]
+script = ExtResource("4_btkoa")
+damageType = SubResource("Resource_8gq3w")
+defenseType = SubResource("Resource_i546f")
+metadata/_custom_type_script = "uid://c1ealjcm7exg4"

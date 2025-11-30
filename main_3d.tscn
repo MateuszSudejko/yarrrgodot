@@ -30,5 +30,4 @@ entities_container = NodePath("../EntitiesContainer")
 
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0.4737873, 0.85724115)
-size = 10.0
 script = ExtResource("2_ndnd3")
